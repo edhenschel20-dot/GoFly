@@ -1407,6 +1407,83 @@
       "assigned": [],
       "lastUpdated": "2026-12-26",
       "worksIn": []
+    },
+    {
+      "id": "my5686fkbqgjgq",
+      "name": "Tarot 12A ESC",
+      "category": "ESC",
+      "spec": "3S, BEC 5 V 1 A.",
+      "qty": 1,
+      "notes": "Was wired to the BE1806-2300KV (Fun Bus set). Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
+    },
+    {
+      "id": "my5686fly5lwz1",
+      "name": "HobbyZone HBZ3809 2306-2250Kv motor",
+      "category": "Motor",
+      "spec": "2306 outrunner.",
+      "qty": 1,
+      "notes": "Spare; the Aeroscout in its box has its own motor. Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
+    },
+    {
+      "id": "my5686fmiqkj2c",
+      "name": "HobbyZone HBZ3808 30A ESC",
+      "category": "ESC",
+      "spec": "3S, Deans plug.",
+      "qty": 1,
+      "notes": "Spare; pairs with the HBZ3809 motor. Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
+    },
+    {
+      "id": "my5686fnba4qmx",
+      "name": "Yuyan X2212-1400KV motor",
+      "category": "Motor",
+      "spec": "2212 outrunner, 1400 kV.",
+      "qty": 1,
+      "notes": "Likely the motor from the retired EWW-180 (listed there as \"Gbrand 2212 kv1400\"). Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
+    },
+    {
+      "id": "my5686fo909u8d",
+      "name": "Sunnysky X1806S-16 2000KV motor (CW)",
+      "category": "Motor",
+      "spec": "About 21 g.",
+      "qty": 1,
+      "notes": "From the crashed Ziggy; planned for the Mini Pitts (not pulled yet). Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
+    },
+    {
+      "id": "my5686fpn5mgcg",
+      "name": "Hobbywing FlyFun 12A E ESC (HW-BQ7505)",
+      "category": "ESC",
+      "spec": "2-4S, BEC 5 V 2 A.",
+      "qty": 1,
+      "notes": "From the crashed Ziggy; planned for the Mini Pitts (not pulled yet). Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
+    },
+    {
+      "id": "my5686fqbxxgmd",
+      "name": "Hitec HS-55 micro servo",
+      "category": "Servo",
+      "spec": "About 8 g (typical figure).",
+      "qty": 1,
+      "notes": "From the crashed Ziggy (was on its ailerons). Added by Claude (rc-setup-assistant) from Ed's photos, 2026-12-25. Details in design/ziggy-class-concepts.md sections 11 and 13.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
     }
   ]
 }
