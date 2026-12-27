@@ -1484,6 +1484,17 @@
       "assigned": [],
       "lastUpdated": "2026-12-26",
       "worksIn": []
+    },
+    {
+      "id": "my569lritf6qje",
+      "name": "Lemon RX DSMP Stabilizer+ (older square case, built-in gyro)",
+      "category": "Receiver",
+      "spec": "DSMP receiver with built-in 3-axis stabilizer, set by DIP switches. Older square-case model.",
+      "qty": 1,
+      "notes": "From the crashed Ziggy; planned for the Mini Pitts (not pulled yet). Ed: a separate receiver, not one of Lemon 1-4. Gyro DIP settings for a new airframe must come from the Lemon manual. Added by Claude (rc-setup-assistant), 2026-12-26.",
+      "assigned": [],
+      "lastUpdated": "2026-12-26",
+      "worksIn": []
     }
   ]
 }
