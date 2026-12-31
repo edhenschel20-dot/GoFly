@@ -1091,7 +1091,7 @@ Give me an extended lesson on "${m.name}" for an RC ${m.craft} pilot. Include: m
     );
     clearInterval(pi);
     el.innerHTML=`<div class="results-wrap"><div class="rhead bl"><i class="ti ti-wand"></i> AI lesson — ${m.name}</div><div class="rbody" style="color:#9aa3b5">${rMD(text,'b')}</div></div>`;
-  }catch(err){clearInterval(pi);el.innerHTML=`<div class="warn-box"><strong>Error:</strong> ${err.message}</div>`;}
+  }catch(err){clearInterval(pi);el.innerHTML=`<div class="warn-box"><strong>Error:</strong> ${escHtml(err.message)}</div>`;}
   if(btn){btn.disabled=false;btn.innerHTML='<i class="ti ti-wand"></i> AI deep-dive lesson (needs Claude key)';}
 }
 
@@ -1195,7 +1195,8 @@ async function callClaude(sys,usr,max){
 
 function rMD(t,c='g'){
   const ac=c==='b'?'var(--blue)':c==='g2'?'var(--gold)':'var(--accent)';
-  return t
+  // AI and web text is shown as plain text first, so it can never run as code.
+  return escHtml(String(t==null?'':t))
     .replace(/## (.+)/g,`<h3 style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:0.7px;text-transform:uppercase;color:var(--text);margin:1rem 0 0.4rem;display:flex;align-items:center;gap:5px;padding-bottom:5px;border-bottom:1px solid var(--border)"><i class='ti ti-chevron-right' style='font-size:11px;color:${ac}'></i>$1</h3>`)
     .replace(/\*\*(.+?)\*\*/g,'<strong style="color:var(--text)">$1</strong>')
     .replace(/^[-•] (.+)$/gm,`<li style="margin-bottom:5px;padding-left:14px;position:relative"><span style="position:absolute;left:0;color:${ac};font-weight:700">›</span>$1</li>`)
@@ -1210,7 +1211,7 @@ function hideEl(id){const e=document.getElementById(id);if(e)e.style.display='no
 function ldHTML(aid,msg,c='g'){const cl=c==='b'?'b':c==='g2'?'g2':'';return `<div class="results-wrap"><div class="rhead${c==='b'?' bl':c==='g2'?' go':''}"><div class="spin ${cl}"></div> ${msg}</div><div style="padding:12px;color:var(--muted);font-size:12px">Please wait...<div class="pbar-wrap"><div class="pbar ${cl}" id="prog-${aid}" style="width:8%"></div></div></div></div>`;}
 function tickP(id){let p=8;return setInterval(()=>{p=Math.min(p+5,82);const e=document.getElementById('prog-'+id);if(e)e.style.width=p+'%';},1000);}
 function stopP(pi,id){clearInterval(pi);const e=document.getElementById('prog-'+id);if(e)e.style.width='100%';}
-function errHTML(msg){return `<div class="results-wrap"><div class="rhead" style="color:var(--danger)"><i class="ti ti-alert-circle"></i> Failed</div><div style="padding:12px;color:var(--muted);font-size:12px">${msg}<br><br>· Check API key &nbsp;· Clips under 200MB &nbsp;· 60 sec clips work best &nbsp;· Compress if over 100MB</div></div>`;}
+function errHTML(msg){return `<div class="results-wrap"><div class="rhead" style="color:var(--danger)"><i class="ti ti-alert-circle"></i> Failed</div><div style="padding:12px;color:var(--muted);font-size:12px">${escHtml(String(msg==null?'':msg))}<br><br>· Check API key &nbsp;· Clips under 200MB &nbsp;· 60 sec clips work best &nbsp;· Compress if over 100MB</div></div>`;}
 
 // ── TEACH MOVE ────────────────────────────────
 async function teachMove(){
@@ -1237,7 +1238,7 @@ async function teachMove(){
     saveLesson(craft,move,level,text);
     // Show the lesson content
     const lessonDiv=document.getElementById('l-lesson');
-    if(lessonDiv){lessonDiv.style.display='block';lessonDiv.innerHTML='<div class="results-wrap"><div class="rhead bl"><i class="ti ti-school"></i> Lesson — '+move+' <span class="lesson-saved-badge"><i class="ti ti-device-floppy" style="font-size:9px"></i> Saved</span></div><div class="rbody" style="color:#9aa3b5">'+rMD(text,'b')+'</div></div>';}
+    if(lessonDiv){lessonDiv.style.display='block';lessonDiv.innerHTML='<div class="results-wrap"><div class="rhead bl"><i class="ti ti-school"></i> Lesson — '+escHtml(move)+' <span class="lesson-saved-badge"><i class="ti ti-device-floppy" style="font-size:9px"></i> Saved</span></div><div class="rbody" style="color:#9aa3b5">'+rMD(text,'b')+'</div></div>';}
     // Verify save
     const allLessons=loadLessons();const savedKeys=Object.keys(allLessons);
     console.log('After save: '+savedKeys.length+' total: '+savedKeys.join(', '));
@@ -1579,7 +1580,7 @@ function checkSavedLesson(autoLoad){
       const lessonEl=document.getElementById('l-lesson');
       if(lessonEl){
         lessonEl.style.display='block';
-        lessonEl.innerHTML='<div class="results-wrap"><div class="rhead bl"><i class="ti ti-device-floppy"></i> Saved lesson — '+saved.move+'</div><div class="rbody" style="color:#9aa3b5">'+rMD(saved.text,'b')+'</div></div>';
+        lessonEl.innerHTML='<div class="results-wrap"><div class="rhead bl"><i class="ti ti-device-floppy"></i> Saved lesson — '+escHtml(saved.move)+'</div><div class="rbody" style="color:#9aa3b5">'+rMD(saved.text,'b')+'</div></div>';
       }
       const attemptEl=document.getElementById('l-attempt-wrap');
       if(attemptEl)attemptEl.style.display='block';
@@ -1606,7 +1607,7 @@ function loadSavedLesson(){
     if(box)box.classList.remove('done');
     if(sub)sub.textContent=s===1?'Tap to upload':'Optional';
   }
-  showEl('l-lesson',`<div class="results-wrap"><div class="rhead bl"><i class="ti ti-device-floppy"></i> Saved lesson — ${saved.move} <span class="lesson-saved-badge"><i class="ti ti-check" style="font-size:9px"></i> Loaded from storage</span></div><div class="rbody" style="color:#9aa3b5">${rMD(saved.text,'b')}</div></div>`);
+  showEl('l-lesson',`<div class="results-wrap"><div class="rhead bl"><i class="ti ti-device-floppy"></i> Saved lesson — ${escHtml(saved.move)} <span class="lesson-saved-badge"><i class="ti ti-check" style="font-size:9px"></i> Loaded from storage</span></div><div class="rbody" style="color:#9aa3b5">${rMD(saved.text,'b')}</div></div>`);
   document.getElementById('l-attempt-wrap').style.display='block';
   hideEl('l-results');
 }
@@ -2968,7 +2969,7 @@ function renderHangar(){
   }
   list.innerHTML=planes.map(p=>{
     const sm=statusMeta(p.status);
-    const photo=p.photo?`<img src="${p.photo}" style="width:48px;height:48px;border-radius:var(--r);object-fit:cover;flex-shrink:0" />`:`<div class="logo-icon" style="width:48px;height:48px;font-size:20px"><i class="ti ti-plane"></i></div>`;
+    const photo=p.photo?`<img src="${escHtml(p.photo)}" style="width:48px;height:48px;border-radius:var(--r);object-fit:cover;flex-shrink:0" />`:`<div class="logo-icon" style="width:48px;height:48px;font-size:20px"><i class="ti ti-plane"></i></div>`;
     const lu=formatLastUpdated(p.lastUpdated);
     return `<div class="move-row" onclick="openPlaneEditor('${p.id}')">
       ${photo}
@@ -3436,7 +3437,7 @@ function renderParts(){
     return;
   }
   list.innerHTML=parts.map(p=>{
-    const photo=p.photo?`<img src="${p.photo}" style="width:44px;height:44px;border-radius:var(--r);object-fit:cover;flex-shrink:0" />`:`<div class="logo-icon" style="width:44px;height:44px;font-size:18px"><i class="ti ti-package"></i></div>`;
+    const photo=p.photo?`<img src="${escHtml(p.photo)}" style="width:44px;height:44px;border-radius:var(--r);object-fit:cover;flex-shrink:0" />`:`<div class="logo-icon" style="width:44px;height:44px;font-size:18px"><i class="ti ti-package"></i></div>`;
     const assignedQty=partAssignedQty(p);
     const availQty=partAvailableQty(p);
     const assignBadges=(p.assigned||[]).filter(a=>a.qty>0).map(a=>`<span class="dbadge" style="border-color:var(--accent);color:var(--accent)">${a.qty} in ${escHtml(planeNameById(a.planeId))}</span>`).join('');
@@ -3944,7 +3945,7 @@ async function findProductPhotos(name,whatItIs){
 }
 function photoNotFoundMsg(){return _photoQuotaHit?'Daily photo-lookup limit reached — try again tomorrow.':"Couldn't find a photo for this exact item. Try a fuller model name, or take one yourself.";}
 function photoThumbsHTML(photos,onclickFn,selected){
-  return `<div style="display:flex;gap:8px;flex-wrap:wrap">${photos.map((d,i)=>`<img src="${d}" onclick="${onclickFn(i)}" style="width:96px;height:96px;object-fit:cover;border-radius:var(--r);cursor:pointer;background:#fff;border:${selected===i?'3px solid var(--accent)':'1px solid var(--border2)'}" />`).join('')}</div>`;
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap">${photos.map((d,i)=>`<img src="${escHtml(d)}" onclick="${onclickFn(i)}" style="width:96px;height:96px;object-fit:cover;border-radius:var(--r);cursor:pointer;background:#fff;border:${selected===i?'3px solid var(--accent)':'1px solid var(--border2)'}" />`).join('')}</div>`;
 }
 
 // Single item, from inside the plane / part editor
@@ -4311,7 +4312,7 @@ async function runBuildFromURL(){
       linksHtml=`<div class="rhead" style="margin-top:12px"><i class="ti ti-shopping-cart"></i> Find missing parts</div><div style="padding:12px">`+
         missing.map(m=>{
           const links=vendorSearchLinks(m);
-          return `<div style="margin-bottom:10px"><div style="font-weight:600;margin-bottom:5px">${escHtml(m)}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener" class="tbtn" style="text-decoration:none;flex:0 0 auto">${l.label} <i class="ti ti-external-link" style="margin-left:3px"></i></a>`).join('')}</div></div>`;
+          return `<div style="margin-bottom:10px"><div style="font-weight:600;margin-bottom:5px">${escHtml(m)}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${links.map(l=>`<a href="${escHtml(l.url)}" target="_blank" rel="noopener" class="tbtn" style="text-decoration:none;flex:0 0 auto">${l.label} <i class="ti ti-external-link" style="margin-left:3px"></i></a>`).join('')}</div></div>`;
         }).join('')+`</div>`;
     }
     const cleanText=text.replace(/MISSING:\s*(.+)/g,'- $1');
